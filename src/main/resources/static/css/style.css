@@ -1,0 +1,518 @@
+/* ==========================================================
+   MyStore - Stylesheet
+   ========================================================== */
+
+
+/* 1. DESIGN TOKENS */
+
+:root {
+    --color-bg: #fff5f9;
+    --color-surface: #ffffff;
+    --color-surface-alt: #ffe4ef;
+    --color-text: #1a1a1a;
+    --color-muted: #5c4a52;
+    --color-dark: #0f0a0d;
+    --color-dark-alt: #2a1220;
+    --color-accent: #ff2e88;
+    --color-accent-hover: #ff5fa2;
+    --color-gold: #ffd700;
+    --color-highlight: #ffd700;
+    --color-border: #1a1a1a;
+    --color-focus: #ff2e88;
+
+    --radius-sm: 4px;
+    --radius-md: 16px;
+
+    --shadow-sm: 4px 4px 0 var(--color-dark);
+    --shadow-md: 8px 8px 0 var(--color-dark);
+    --shadow-glow: 0 0 24px rgba(255, 46, 136, 0.45);
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+
+    --transition: 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --font-display: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --max-width: 1200px;
+}
+
+
+/* 2. BASE / RESET */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    background-image: radial-gradient(var(--color-surface-alt) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+main {
+    flex: 1;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+
+/* 3. TYPOGRAPHY */
+
+h1,
+h2,
+h3 {
+    line-height: 1.1;
+    margin: 0;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--color-dark);
+    margin-bottom: var(--space-sm);
+    text-shadow: 3px 3px 0 var(--color-accent);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+    font-weight: 900;
+    color: var(--color-dark);
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: var(--space-xs);
+}
+
+p {
+    margin: 0 0 var(--space-sm);
+}
+
+
+/* 4. BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.7rem;
+    font: inherit;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 3px solid var(--color-dark);
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px) rotate(-1deg);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--color-dark);
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+    background-color: var(--color-gold);
+    color: var(--color-dark);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-highlight);
+}
+
+
+/* 5. HEADER & NAVIGATION */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    background-color: var(--color-dark);
+    border-bottom: 4px solid var(--color-accent);
+    color: var(--color-accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.navigation {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navigation a,
+.cart a {
+    color: var(--color-surface);
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: color var(--transition), transform var(--transition);
+    display: inline-block;
+}
+
+.navigation a:hover,
+.cart a:hover {
+    color: var(--color-gold);
+    transform: scale(1.08) rotate(-2deg);
+}
+
+.cart-count {
+    display: inline-block;
+    min-width: 1.5em;
+    margin-left: 0.3em;
+    padding: 0 0.4em;
+    border-radius: 999px;
+    background-color: var(--color-gold);
+    color: var(--color-dark);
+    font-size: 0.85rem;
+    font-weight: 900;
+    text-align: center;
+    border: 2px solid var(--color-dark);
+}
+
+
+/* 6. HERO */
+
+.hero {
+    text-align: center;
+    padding: var(--space-lg) var(--space-sm);
+    background:
+        linear-gradient(135deg, var(--color-accent) 0%, #ff7ab6 45%, var(--color-gold) 100%);
+    border-bottom: 4px solid var(--color-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    color: var(--color-surface);
+    text-shadow: 2px 2px 0 var(--color-dark);
+}
+
+.hero p {
+    color: var(--color-dark);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+}
+
+.hero .container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+
+/* 7. PRODUCT SECTION & GRID */
+
+.product-section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-sm);
+    width: 100%;
+}
+
+.product-section h2 {
+    margin-bottom: var(--space-md);
+}
+
+.product-section h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 6px;
+    margin: 10px auto 0;
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-dark);
+    border-radius: 999px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-md);
+}
+
+
+/* 8. PRODUCT CARD */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 3px solid var(--color-dark);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.product-card:hover {
+    transform: translate(-4px, -4px) rotate(-1deg);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background-color: var(--color-surface-alt);
+    border-bottom: 3px solid var(--color-dark);
+}
+
+.product-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+    text-align: center;
+}
+
+.product-card h3 {
+    color: var(--color-dark);
+}
+
+.product-card p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.price {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-dark);
+    margin: var(--space-xs) 0 var(--space-sm);
+    text-shadow: none;
+}
+
+.product-card .btn {
+    width: 100%;
+    margin-top: auto;
+    background-color: var(--color-dark);
+    color: var(--color-gold);
+    border-color: var(--color-dark);
+}
+
+.product-card .btn:hover {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+
+/* 9. SHOPPING CART */
+
+.cart-section {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-sm);
+}
+
+.cart-section h2 {
+    margin-bottom: var(--space-md);
+}
+
+#cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#cart-items > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background-color: var(--color-surface);
+    border: 3px solid var(--color-dark);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+#cart-items button {
+    padding: 7px 14px;
+    border: 2px solid var(--color-dark);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-gold);
+    color: var(--color-dark);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--color-dark);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+#cart-items button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    transform: translate(-1px, -1px);
+}
+
+#cart-total {
+    margin-top: 20px;
+    font-family: var(--font-body);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-dark);
+    text-shadow: none;
+}
+
+#clear-cart {
+    margin-top: var(--space-sm);
+    background-color: var(--color-dark);
+    color: var(--color-accent);
+    border-color: var(--color-dark);
+}
+
+#clear-cart:hover {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+
+/* 10. FOOTER */
+
+.site-footer {
+    text-align: center;
+    padding: var(--space-md);
+    background-color: var(--color-dark);
+    border-top: 4px solid var(--color-accent);
+    color: var(--color-gold);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* 11. RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: var(--space-sm);
+    }
+
+    .products {
+        gap: var(--space-sm);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navigation {
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: var(--space-md) var(--space-sm);
+    }
+
+    .hero .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+}
+
+
+/* 12. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
